@@ -2,7 +2,6 @@ package nu.annat.andchart.axis;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Typeface;
 import android.text.TextPaint;
 
 import nu.annat.andchart.data.ChartData;
@@ -15,16 +14,21 @@ import nu.annat.andchart.utils.Insets;
 public class XAxisPainter extends AxisPainter {
 
     private Paint.FontMetrics fontMetrics;
+    private Paint linePaint;
     private TextPaint paint;
 
     public XAxisPainter(AxisOptions options) {
         super(options);
 
-        paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-        paint.setStrokeWidth(2);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        linePaint.setStrokeWidth(2);
+        linePaint.setStyle(Paint.Style.FILL_AND_STROKE);
+        linePaint.setColor(options.getTextColor());
+
+        paint = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
         paint.setTextSize(options.getTextSize());
-        paint.setTypeface(Typeface.create("sans-serif-thin", 0));
+        paint.setTypeface(options.getTypeface());
+        paint.setColor(options.getTextColor());
 
         fontMetrics = paint.getFontMetrics();
     }
@@ -37,7 +41,7 @@ public class XAxisPainter extends AxisPainter {
 
     @Override
     public void draw(Canvas canvas) {
-        canvas.drawLine(drawRect.left, drawRect.top, drawRect.right, drawRect.top, paint);
+        canvas.drawLine(drawRect.left, drawRect.top, drawRect.right, drawRect.top, linePaint);
         for (DataSet dataSet : data.getDataSets()) {
             for (DataPoint dataPoint : dataSet.getDataPoints()) {
                 float centerX = dataPoint.getPrepared().centerX;

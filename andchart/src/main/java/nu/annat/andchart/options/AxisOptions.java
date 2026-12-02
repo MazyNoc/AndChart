@@ -1,11 +1,13 @@
 package nu.annat.andchart.options;
 
+import android.graphics.Color;
 import android.graphics.Typeface;
 
 public class AxisOptions {
 
-    public float textSize = 122;
-    public Typeface typeface;
+    private float textSize = 122;
+    private Typeface typeface;
+    private int textColor = Color.BLACK;
 
     public float getTextSize() {
         return textSize;
@@ -23,5 +25,13 @@ public class AxisOptions {
     public AxisOptions setTypeface(Typeface typeface) {
         this.typeface = typeface;
         return this;
+    }
+
+    public int getTextColor() {
+        return textColor;
+    }
+
+    public void setTextColor(int textColor) {
+        this.textColor = textColor;
     }
 }

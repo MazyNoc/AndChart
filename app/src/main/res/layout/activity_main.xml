@@ -10,7 +10,7 @@
             type="nu.annat.example.MainActivity"/>
     </data>
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context="nu.annat.example.MainActivity">
@@ -56,5 +56,5 @@
             app:layout_constraintRight_toRightOf="parent"
             />
 
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

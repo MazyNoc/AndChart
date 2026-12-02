@@ -1,116 +1,85 @@
-apply plugin: 'com.android.library'
-apply plugin: 'com.github.dcendents.android-maven'
-apply plugin: 'com.jfrog.bintray'
-
-def bintrayUser = ""
-def bintrayKey = ""
-try {
-    bintrayUser = project.property("bintray.user")
-    bintrayKey = project.property("bintray.key")
-    println bintrayUser
-    println bintrayKey
-
-} catch (Exception ignore) {
-    println "Missing release keystore passwords, add the keys \"bintray.user\" and \"bintray.key\" to your gradle.properties file"
+plugins {
+    id 'com.android.library'
+    id 'maven-publish'
 }
 
-def niceVersion = "0.0.5"
+def niceVersion = "0.0.15"
 
+group = "nu.annat.android"
+version = niceVersion
 
 android {
-    compileSdkVersion 25
-    buildToolsVersion "25.0.2"
+    namespace 'nu.annat.andchart'
+    compileSdk 34
 
     defaultConfig {
-        minSdkVersion 16
-        targetSdkVersion 25
-        versionCode 1
-        versionName "1.0"
+        minSdk 21
+        targetSdk 34
 
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
-
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
-}
 
-dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2', {
-        exclude group: 'com.android.support', module: 'support-annotations'
-    })
-    compile 'com.android.support:appcompat-v7:25.1.1'
-    testCompile 'junit:junit:4.12'
-}
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
 
-
-
-def siteUrl = 'https://github.com/MazyNoc/AndChart'    // Homepage URL of the library
-def gitUrl = 'https://github.com/MazyNoc/AndChart.git' // Git repository URL
-group = "nu.annat.android"                               // Maven Group ID for the artifact
-version = niceVersion
-
-install {
-    repositories.mavenInstaller {
-        // This generates POM.xml with proper parameters
-        pom {
-            artifactId = "andchart"
-            project {
-                packaging 'aar'
-
-                // Add your description here
-                name 'Graphs'
-                url siteUrl
-
-                // Set your license
-                licenses {
-                    license {
-                        name 'The Apache Software License, Version 2.0'
-                        url 'http://www.apache.org/licenses/LICENSE-2.0.txt'
-                    }
-                }
-                developers {
-                    developer {
-                        id 'MazyNoc'
-                        name 'Mikael Alfredsson'
-                        email 'MazyNoc@gmail.com'
-                    }
-                }
-                scm {
-                    connection gitUrl
-                    developerConnection gitUrl
-                    url siteUrl
-
-                }
-            }
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
         }
     }
 }
 
-task sourcesJar(type: Jar) {
-    from android.sourceSets.main.java.srcDirs
-    classifier = 'sources'
+dependencies {
+    implementation 'androidx.annotation:annotation:1.7.1'
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
 }
 
-artifacts {
-    archives sourcesJar
-}
+// Publish with: ./gradlew :andchart:publishToMavenLocal
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
 
-bintray {
-    user = bintrayUser
-    key =  bintrayKey
+                groupId = 'nu.annat.android'
+                artifactId = 'andchart'
+                version = niceVersion
 
-    configurations = ['archives']
-    pkg {
-        repo = "maven"
-        name = "andchart"
-        websiteUrl = siteUrl
-        vcsUrl = gitUrl
-        licenses = ["Apache-2.0"]
-        publish = true
+                pom {
+                    name = 'Graphs'
+                    url = 'https://github.com/MazyNoc/AndChart'
+                    licenses {
+                        license {
+                            name = 'The Apache Software License, Version 2.0'
+                            url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                        }
+                    }
+                    developers {
+                        developer {
+                            id = 'MazyNoc'
+                            name = 'Mikael Alfredsson'
+                            email = 'MazyNoc@gmail.com'
+                        }
+                    }
+                    scm {
+                        connection = 'https://github.com/MazyNoc/AndChart.git'
+                        developerConnection = 'https://github.com/MazyNoc/AndChart.git'
+                        url = 'https://github.com/MazyNoc/AndChart'
+                    }
+                }
+            }
+        }
     }
 }
